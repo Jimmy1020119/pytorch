@@ -5176,6 +5176,13 @@ def interpolate(  # noqa: F811
         and ``align_corners=False``, the result matches PIL's ``Image.LANCZOS`` resampling filter.
 
     .. note::
+        ``mode='area'`` uses adaptive average pooling. When the input size
+        is not divisible by the output size, adjacent pooling regions can
+        overlap. For example, downsampling ``[0, 0, 1, 0, 0]`` to length 2
+        averages the first three and the last three elements. Both outputs
+        are 1/3, so the mean changes from 1/5 to 1/3.
+
+    .. note::
         Mode ``mode='inter-area'`` matches OpenCV's ``cv2.resize`` with ``interpolation=cv2.INTER_AREA``.
         With ``size``, it matches ``cv2.resize(x, (w, h))``. With ``scale_factor``, it is used like OpenCV's
         ``fx`` / ``fy`` (unless ``recompute_scale_factor=True``), but the output size is
